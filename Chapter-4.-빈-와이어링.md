@@ -124,9 +124,9 @@ programmer.perform();
 </pre>
 
 이 코드가 실행된다면 다음과 같이 출력될 것이다. (실제로 안될 것이다. 테스트 해보지 않았다.)
-- Line of source code: 10
+- Line of source code: 10 
 
-
+하지만 NerdProgrammer 는 50줄을 코딩할 수 있다. 만약 NerdProgrammer 가 우승하고 싶다면 훨씬 많은 라인을 코딩해야 한다.
 
 
 ****
