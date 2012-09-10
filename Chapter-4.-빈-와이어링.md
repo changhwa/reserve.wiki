@@ -40,9 +40,9 @@ public interface Performance {
 
 XML 에 빈을 설정할 경우 스프링 설정 파일의 루트 엘리먼트는 스프링의 beans 스키마에서 <beans> 엘리먼트다.
 
-> 아래 소스는 XML 포멧이라 markdown Edit Mode가 제대로 처리하지 못하는 것 같다. 소스를 볼려면 Edit Page 를 클릭하여 직접 보는 방법 등을 이용하자.
-
 [source 2.2]
+<pre>
+test
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
 		xmls:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -50,6 +50,8 @@ XML 에 빈을 설정할 경우 스프링 설정 파일의 루트 엘리먼트�
 			http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
 	<!--여기까지가 빈 선언-->
 </beans>
+test
+</pre>
 
 <beans> 안에 <bean> 선언을 포함해 스프링 설정을 모두 배치할 수 있다. 하지만 beans 네임스페이스가 접하게 될 유일한 네임스페이스는 아니다. 코어 스프링 프레임워크에는 다음과 같은 열 개의 네임스페이스가 있다.
 
@@ -73,6 +75,57 @@ XML 에 빈을 설정할 경우 스프링 설정 파일의 루트 엘리먼트�
   - 선언적 트랜젝션 설정을 제공한다.
 - util
   - 유틸리티 엘리먼트의 다양한 선택. 컬렉션을 빈으로 선언하는 기능과 프로퍼티 대치(placeholder) 엘리먼트에 대한 지원을 포함한다.
+
+스프링 프레임워크가 제공하는 네임스페이스는 이외에도 시큐리티, 스프링 웹 플로, 그리고 스프링 DM 등의 다양한 스프링 포트폴리오 멤버 역시 자체적인 스프링 설정 네임스페이스를 제공한다.
+
+
+- 2.1.2 간단한 빈 선언
+
+SmartProgrammer 는 10줄의 소스를 짤 수 있다고 가정하였을 때, 인터페이스를 구현해 보자. 또한 생성자를 통해 다른 숫자를 부여할 수 있다.
+
+[source 2.3]
+<pre>
+package com.imissyoubrad.programmercontest
+
+public class SmartProgrammer implements Performance {
+	private int coding = 10;
+
+	public SmartProgrammer() {
+
+	}
+
+	public SmartProgrammer(int coding) {
+		this.coding = coding;
+	}
+
+	public void perform() thrws PerformanceException {
+		System.out.println("Line of source code: " + this.coding);
+	}
+}
+</pre>
+
+다음은 NerdProgrammer 의 차례다. NerdProgrammer 는 스프링 설정 파일(spring-conf.xml)에 다음과 같이 선언되어 있다.
+
+\<bean id="NerdProgrammer" class="com.imissyoubrad.programmercontest.SmartProgrammer" />
+
+
+<bean> 엘리먼트는 스프링에서 가장 기본적인 설정 단위로, 스프링에게 객체를 만들어 달라는 의미다. 간단하게 선언한 <bean> 을 이용하여 NerdProgrammer 를 스프링에서 관리되는 (Spring-managed) 빈으로 선언했다.
+id 애트리뷰트는 해당 빈을 스프링 컨테이너에서 참조할 때 사용하는 이름을 나타낸다. 즉, 이 빈은 이제 NerdProgrammer 라는 이름을 갖는다. 또한 class 애트리뷰트는 스프링에게 빈의 타입을 말해 준다.
+
+NerdProgrammer 를 로드하려면 다음과 같이 스프링 애플리케이션 컨텍스트를 설정하면 된다.
+
+[source 2.4]
+<pre>
+ApplicationContext ctx = new ClassPathXmlApplicationContext(
+	"com/imissyoubrad/programmercontest/spring-conf.xml");
+
+Performance programmer = (Performance) ctx.getBean("NerdProgrammer");
+programmer.perform();
+</pre>
+
+이 코드가 실행된다면 다음과 같이 출력될 것이다. (실제로 안될 것이다. 테스트 해보지 않았다.)
+- Line of source code: 10
+
 
 
 
